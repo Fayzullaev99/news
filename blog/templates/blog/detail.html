@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block main %}
+<div class="container">
+    <div class="card text-center col-6 mx-auto my-5">
+        <div class="card-header">
+            {{article.category.title}} yangiligi
+        </div>
+        <div class="card-body">
+            <img src="{{article.get_image}}" alt="{{article.title}}" width="100%">
+            <h5 class="card-title my-3">{{article.title}}</h5>
+            <p class="card-text">{{article.info}}</p>
+        </div>
+        <div class="card-footer text-body-secondary">{{article.created_at}}</div>
+    </div>
+    {% if request.user.is_authenticated %}
+    <form action="{% url 'comment' article.pk %}" method="post" class="col-6 mx-auto my-5">
+        <h4>Write Comment</h4>
+        {% csrf_token %}
+        {{comment_form.as_p}}
+        <button type="submit" class="btn btn-primary">Send</button>
+    </form>
+    {% endif %}
+    <div class="col-6 mx-auto my-5">
+        {% for comment in comments %}
+        <div class="card my-3">
+            <div class="card-header">
+                {{comment.user.username}}
+            </div>
+            <div class="card-body">
+                <figure>
+                    <blockquote class="blockquote">
+                        <p>{{comment.title}}</p>
+                    </blockquote>
+                    <figcaption class="blockquote-footer">
+                        <cite title="Source Title">{{comment.created_at}}</cite>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock main %}

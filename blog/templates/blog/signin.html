@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block main %}
+<div class="container d-flex justify-content-center">
+    <form action="" method="post" class="col-5 mt-5 d-flex flex-column">
+        {% csrf_token %}
+        <h2 class="text-center">Sign In</h2>
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">sign in</button>
+    </form>
+</div>
+{% endblock main %}
